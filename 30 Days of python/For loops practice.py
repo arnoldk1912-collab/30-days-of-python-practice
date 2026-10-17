@@ -137,6 +137,33 @@ for x in range(2, 11, 2):
 for y in range(2, 31, 2):
     print('Report check on day:', y)
     
+#  Nested Loop
+
+menu = {
+        'Burger': ['Bun', 'Patty', 'Cheese'],
+        'Pizza': ['Dough', 'Sauce', 'Cheese']
+    }
+    
+for dish, ingredients in menu.items():
+        print("Preparing:", dish)
+        for ingredient in ingredients:
+            print("  - Adding:", ingredient)
+            
+dishes = ['Burger', 'Pizza']
+ingredient = ['BUN', 'Dough']
+
+for Dish in dishes:
+    print('preparing', Dish) 
+    
+    for Item in ingredient:
+        print('adding', Item)
+    
+for outer in ['Outer -1', 'Outer -2']:
+    print('Outer loops Starts:', outer)
+    
+    for inner in ['Inner -1', 'Inner -2']:
+        print('Inside Inner loop:', inner)
+        
   # For loops topics covered so far !
     
 #    1.  For loop basics (hiring the assistant).
