@@ -164,6 +164,40 @@ for outer in ['Outer -1', 'Outer -2']:
     for inner in ['Inner -1', 'Inner -2']:
         print('Inside Inner loop:', inner)
         
+        
+
+prep_list = {
+        'Grill': ['Season meat', 'Clean grill'],
+        'Fryer': ['Change oil', 'Cut potatoes', 'Fry fries'],
+        'Salad': ['Wash lettuce']
+    }
+
+for station, tasks in prep_list.items():
+    print('--- [Station Name]---', station)
+    
+    for task in tasks:
+        if task == 'Change oil':
+            print('!!! ALERT: Heavy duty task 😱 !!!')
+        print('   * Task:', [task])
+
+# conditional logic 
+
+menu_stock = {
+        'Drinks': ['Cola', 'Water', 'Juice'],
+        'Snacks': ['Chips', 'Popcorn', 'Candy'],
+        'Main': ['Burger', 'Pizza']
+    }
+
+for category, Items in menu_stock.items():
+    print('! --- Category --- !', category)
+    
+    for item in Items:
+        if item == 'Candy':
+            print('🍭 🍬 🍫 Item:', item, ('HIGH SUGAR'))
+        else:
+            print(' * Item:', item)
+    
+
   # For loops topics covered so far !
     
 #    1.  For loop basics (hiring the assistant).
@@ -171,3 +205,5 @@ for outer in ['Outer -1', 'Outer -2']:
 #    3.  continue (the skip button).
 #    4.  enumerate() (the sticky-label machine).
 #    5. range() for controlling the number of iterations and skipping values using the step.
+#    6. Nested loops (loop inside a loop)
+#.   7. Loops / Nested loops with conditional logic 
