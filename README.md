@@ -110,9 +110,9 @@ Use this tracker to record each day's learning goal and update the status as you
 | 8 | Dictionaries | ✅ Completed | Key-value pairs and methods |
 | 9 | Lists + dictionaries practice | ✅ Completed | Combining collection concepts |
 | 10 | Conditionals |✅ Completed  | Started if/elif/else| If/else and logic checks |
-| 11 | Loops | 🔄 In Progress | For and while loops |
-| 12 | Loop challenges | ⏳ Planned | Practice with repetitions |
-| 13 | Functions | ⏳ Planned | Reusable blocks of code |
+| 11 | Loops | ✅ Completed | For and while loops |
+| 12 | Loop challenges | ✅ Completed | Practice with repetitions |
+| 13 | Functions | 🔄 In Progress | Reusable blocks of code |
 | 14 | Function exercises | ⏳ Planned | Practice with arguments and return values |
 | 15 | Scope and variables | ⏳ Planned | Local vs global understanding |
 | 16 | Error handling | ✅ Reviewed | Debugging and basic exception awareness |
@@ -138,5 +138,11 @@ Use this tracker to record each day's learning goal and update the status as you
 - Build a few mini projects
 - Improve debugging habits
 - Move from fundamentals into intermediate Python concepts
+
+## Python Mini Projects
+
+- [Mini project splitting bills.py](mini proj splitting bills.py)
+- [clock mini proj.py](clock mini proj.py)
+- [bill genartor.py](bill genartor.py)
 
 This project is a continuous learning record, and every script added here represents a step forward in my Python journey.
