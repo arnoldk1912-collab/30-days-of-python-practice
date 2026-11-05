@@ -42,4 +42,32 @@ def calculate_total(price, tax):
 
 my_bill = calculate_total(100, 10)
 print(my_bill)
-    
+ 
+# Discount Machine
+def final_price(price, discount):
+    return price * discount
+
+print(final_price(50, 0.8))
+print(final_price(100, 0.7))
+print(final_price(1115, 0.95)) 
+
+# print(price) "private" variables, 
+# if i try to run it will show NameERROR: name 'price' is not defined. Did you mean: 'print'?
+# Variables created inside a function (like price or discount) don't exist outside of it.
+# They are "private" to the function. 
+
+def convert_currency(amount, exchange_rate):
+    return amount * exchange_rate
+
+# 1 🇺🇸 usd 🟰  3.67 aed 🇦🇪
+print(convert_currency(100, 3.67))
+print(convert_currency(100, 25.75))
+
+# You've now covered:
+# ----1. Defining functions.
+# ----2. Passing arguments.
+# ----3. Returning values.
+# ----4. Making functions generic (flexible).
+# ----5. Understanding local scope (the "private" nature of function variables).
+
+ 
