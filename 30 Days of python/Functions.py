@@ -115,6 +115,51 @@ discount_price = float(input("Discount price is: "))
 final_price = calculate_discount_price(original_price, discount_price)
 print('Sir, After discount your final price is' , final_price, '$')
 
+def calculate_bill(meal_cost, tip_percentage):
+    return (meal_cost + (meal_cost * tip_percentage /100))
+
+meal_cost = float(input("Your meal cost is :"))
+tip_percentage = float(input("Your Tip percentage is :"))
+
+total_bill = calculate_bill(meal_cost, tip_percentage)
+print('Sir your total bill amount is ', total_bill, '$')
+
+# Concept 4: Default Parameters
+
+def order_coffee(size, milk="Whole Milk"):
+    print("Ordering a", size, "coffee with", milk)
+
+# Call 1: Giving both arguments (overrides the default)
+order_coffee("Large", "Oat Milk")
+
+# Call 2: Giving only one argument (automatically uses the default "Whole Milk")
+order_coffee("Medium")
+
+def play_game(game_title, difficulty='Normal'):
+    print('Playing game', game_title, 'difficulty level', difficulty)
+    
+play_game('COD')
+play_game('God of war', 'Hard')
+
+#  Shipping Calculator
+
+def calculate_shipping_cost(item_weight, express_shipping=False):
+    
+    if express_shipping == True:
+        return item_weight * 5 +15
+    else:
+        return item_weight * 5
+    
+    
+result_standard = calculate_shipping_cost(10)
+print('Standard shipping cost :', result_standard, '$')
+result_express = calculate_shipping_cost(10, True)
+print('Express shipping cost :', result_express, "$")
+
+
+# In Python, if you have a mix of regular parameters and default parameters, 
+# all regular parameters must come first, followed by the default parameters.
+
 # You've now covered:
 # ----1. Defining functions.
 # ----2. Passing arguments.
@@ -122,4 +167,5 @@ print('Sir, After discount your final price is' , final_price, '$')
 # ----4. Making functions generic (flexible).
 # ----5. Understanding local scope (the "private" nature of function variables).
 # ----6. Writing reusable, dynamic code
+# ----7. Default Parameters
  
