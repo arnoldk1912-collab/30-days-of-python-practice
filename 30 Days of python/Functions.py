@@ -1,3 +1,13 @@
+# Topics covered so far:
+# ----1. Defining functions.
+# ----2. Passing arguments.
+# ----3. Returning values.
+# ----4. Making functions generic (flexible).
+# ----5. Understanding local scope (the "private" nature of function variables).
+# ----6. Writing reusable, dynamic code
+# ----7. Default Parameters
+# ----8. conditional logic inside functions   
+
 # In Python, a function is exactly that: a named block of code that performs one specific
 # You define it once, and then you can "call" (use) it as many times as you want without re-writing the code.
 
@@ -156,16 +166,65 @@ print('Standard shipping cost :', result_standard, '$')
 result_express = calculate_shipping_cost(10, True)
 print('Express shipping cost :', result_express, "$")
 
+# Online Store Checkout
+def process_order(item_price, quantity, shipping_fee=10.0):
+    
+    total_cost = ((item_price * quantity) + shipping_fee)
+    print('Your Total_cost is', total_cost)
+    return total_cost
+
+
+process_order(44, 7)
+process_order(44, 7, 11)
+
+# Line-by-Line Breakdown:
+
+# 1. def process_order(item_price, quantity, shipping_fee=10.0):
+#   - You are building a custom machine named process_order. 
+#   - It requires two inputs (item_price and quantity), and has one backup input (shipping_fee=10.0)
+#    which is used automatically if you don't provide a third number.
+
+# 2. **total_cost = ((item_price * quantity) + shipping_fee)**
+#   - Inside the machine, Python takes the numbers you passed, multiplies price by quantity, adds the shipping fee, and saves that total into a temporary variable called total_cost.
+
+# 3. print('Your Total_cost is', total_cost)
+#   - This just prints the text and the number to your terminal screen.
+
+# 4. return total_cost
+#   - This sends the final number out of the function so it isn't trapped inside.
+
+# 5. process_order(44, 7)
+#   - You turn the machine on. 44 is assigned to item_price, and 7 is assigned to quantity. Because you didn't provide a third number, Python automatically grabs the backup 10.0 for shipping_fee. 
+#  - Math: (44 * 7) + 10.0 = 318.0.
+
+# 6. process_order(44, 7, 11)
+#   - You turn the machine on a second time. 44 goes to item_price, 7 goes to quantity, and 11 is explicitly passed as the third argument, which overrides the default backup 10.0.
+#   - Math: (44 * 7) + 11 = 319.
 
 # In Python, if you have a mix of regular parameters and default parameters, 
 # all regular parameters must come first, followed by the default parameters.
 
-# You've now covered:
-# ----1. Defining functions.
-# ----2. Passing arguments.
-# ----3. Returning values.
-# ----4. Making functions generic (flexible).
-# ----5. Understanding local scope (the "private" nature of function variables).
-# ----6. Writing reusable, dynamic code
-# ----7. Default Parameters
+# Cinema Ticket Calculator
+
+def calculate_ticket_price(base_price, seat_type='Standard', vip_acess=False):
+    final_price = base_price
+    
+    if seat_type == 'Balcony':
+        final_price = final_price + 20
+        
+    if vip_acess == True:
+        final_price = final_price + 15
+        
+    return final_price
+
+ticket_1 = calculate_ticket_price(50)   
+print('Test 1 (Standard, No VIP):', ticket_1)
+
+ticket_2 = calculate_ticket_price(50, 'Balcony')
+print('Test 2 (Balcony, No VIP):', ticket_2)
+
+ticket_3 = calculate_ticket_price(50, 'Balcony', True)
+print('Test 3 (Balcony + VIP):', ticket_3)
+
+
  
