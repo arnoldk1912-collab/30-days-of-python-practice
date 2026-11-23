@@ -227,4 +227,60 @@ ticket_3 = calculate_ticket_price(50, 'Balcony', True)
 print('Test 3 (Balcony + VIP):', ticket_3)
 
 
- 
+def calculate_bonus(salary, performance='Good'):
+    
+    if performance == 'Excellent':
+        return salary * 1.20
+    
+    elif performance == 'Good':
+        return salary * 1.10
+    
+    else:
+        return salary * 1.05
+    
+emplopee_1 = calculate_bonus(5000, 'Good')
+print("Good performance so 10% bonus :", emplopee_1)
+
+emplopee_2 = calculate_bonus(5000, 'Excellent')
+print('Excellent performance so 20% bonus :', emplopee_2)
+
+emplopee_3 = calculate_bonus(5000, 'Average')
+print('Average performance so 5% bonus :',emplopee_3)
+
+
+# ==========================================
+# TOPIC: ARBITRARY POSITIONAL ARGUMENTS (*args)
+# ==========================================
+# 
+# 1. WHAT IT DOES:
+#    - The asterisk (*) collects any number of extra positional arguments passed 
+#      to the function and packs them into a single TUPLE inside the function.
+#    - "args" is just a standard naming convention; the * operator is what does 
+#      the actual packing (e.g., *numbers, *snacks, *args).
+#
+# 2. KEY CHARACTERISTICS:
+#    - Flexibility: Works with 0, 1, or many arguments. Passing nothing results 
+#      in an empty tuple: `()`.
+#    - Tuple Operations: Because it is a tuple, you can loop through it 
+#      (for item in args), check its size (len(args)), or access items by index (args[0]).
+#
+# 3. PARAMETER ORDER RULE:
+#    - Regular parameters must ALWAYS come before *args.
+#      Example: def my_function(required_param, *args):
+#    - Any parameters placed after *args become keyword-only parameters.
+#
+# 4. EXAMPLE TRACE (add_all):
+#    def add_all(*numbers):
+#        total = 0
+#        for num in numbers:       # numbers is a tuple (e.g., (10, 20))
+#            total += num
+#        return total
+#
+#    - add_all(10, 20)           -> numbers = (10, 20) -> returns 30
+#    - add_all(5, 10, 15, 20)    -> numbers = (5, 10, 15, 20) -> returns 50
+#    - add_all()                 -> numbers = () -> returns 0
+# ==========================================
+
+def eat_snacks(*snacks):
+    print('Yum! i ate:', snacks)
+eat_snacks('Apple', 'Cookie', 'Banana')
