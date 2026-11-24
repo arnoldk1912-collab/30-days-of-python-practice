@@ -284,3 +284,43 @@ print('Average performance so 5% bonus :',emplopee_3)
 def eat_snacks(*snacks):
     print('Yum! i ate:', snacks)
 eat_snacks('Apple', 'Cookie', 'Banana')
+
+def calculate_average_score(*scores):
+    total = 0
+    for score in scores:
+        total += score
+        
+    average = total / len(scores)
+    return average
+ 
+print(calculate_average_score(100, 15))
+print(calculate_average_score(87, 68, 76, 80, 78))
+
+# =====================================================
+# Lesson 3: Using the Packed Tuple (Looping & Indexing)
+
+def analyze_scores(*scores):
+    
+    if len(scores) == 0:
+            print('No scores provided! duh')
+            return 
+        
+    print(len(scores))
+    print(max(scores))
+    print(min(scores))
+    
+    for index, score in enumerate(scores):
+        print('Score', index + 1, ':', score)
+        
+analyze_scores(88, 92, 75, 80)
+analyze_scores(100, 50)
+analyze_scores()
+
+# *args + Required Parameters
+
+def greet_all(greeting, *names):
+    for name in names:
+        print(greeting, name)
+
+greet_all("Hello", "Ali", "Sara", "Omar")
+greet_all("Hi", "John", "Jane")
