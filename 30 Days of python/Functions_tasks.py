@@ -308,3 +308,182 @@ def total_revenue(sales_dict):
     return total
 print(total_revenue(sales))
 
+# solo Task 5
+# GOAL: add up every number in a list, using a loop instead of sum().
+# MECHANICS:
+#   - 'total = 0' sits BEFORE the loop. This is the accumulator; it is
+#     created once so it survives across every pass of the loop.
+#   - 'total += num' is short for 'total = total + num'. Each pass folds
+#     the current item into the running total.
+#   - 'return total' is OUTSIDE the loop, aligned with 'for'. If it were
+#     indented inside, the function would quit after the first number
+#     and you would get 10 instead of 60.
+# WHY IT WORKS: the loop walks the list once, left to right, and the
+# accumulator keeps the memory of what came before it.
+def sum_list(nums):
+    total = 0
+    
+    for num in nums:
+        total += num
+    return total
+
+total_nums = [10, 20, 30]
+print(sum_list(total_nums))
+
+# Solo Task 6
+# GOAL: count how many words are longer than 4 characters.
+# MECHANICS:
+#   - Same accumulator pattern as Task 5, but the accumulator counts
+#     instead of adds: 'count += 1' only happens for matching items.
+#   - 'len(word) > 4' is a comparison, so it produces a BOOLEAN:
+#     True or False. Python treats True as 1 and False as 0, which is
+#     why 'count += len(word) > 4' can add the comparison directly.
+#   - This is a real Python trick, not a bug — but it is implicit. The
+#     explicit version is easier to read and is what a team would want:
+#         if len(word) > 4:
+#             count += 1
+# WHY IT WORKS: every word contributes either 1 (long) or 0 (short),
+# so the total is exactly the number of long words.
+# CHECK: "data" -> 4, so NOT counted. "loop" -> 4, NOT counted.
+#        "python" -> 6, "analyst" -> 7 -> answer is 2. Correct.
+def count_long_words(words):
+    count = 0
+    
+    for word in words:
+        count += len(word) > 4  
+    return count
+
+word_list = ["data", "python", "sql", "analyst", "loop"]
+print(count_long_words(word_list))
+
+# Solo Task 7
+# GOAL: build a NEW list containing only the even numbers.
+# MECHANICS:
+#   - 'even_numbers = []' is created BEFORE the loop. Unlike a number
+#     accumulator, a list is meant to GROW, so it is never reset.
+#   - 'num % 2 == 0' uses modulo: it gives the remainder of the division.
+#     An even number has remainder 0. This is the standard even/odd test.
+#   - 'append()' adds to the END of the list. The order of the input is
+#     preserved because you walk the list in order.
+#   - You return the LIST, not a count, because the caller wants the
+#     values themselves.
+# WHY IT WORKS: the loop acts as a filter — it decides per item whether
+# the item earns a place in the result.
+def get_even_numbers(nums):
+    even_numbers = []
+    
+    for num in nums:
+        if num % 2 == 0:
+            even_numbers.append(num)
+    return even_numbers
+
+numbers = [3, 8, 11, 14, 7, 20]
+print(get_even_numbers(numbers))
+
+# solo Task 8
+# GOAL: same filter pattern as Task 7, but the cutoff is a PARAMETER
+# instead of a hard-coded number.
+# MECHANICS:
+#   - 'min_sale' is passed in at call time, so ONE function serves any
+#     threshold: 100 today, 250 tomorrow. No editing the function body.
+#   - 'sale >= min_sale' keeps values AT or ABOVE the cutoff. The '='
+#     matters: with min_sale=100, a sale of exactly 100 is kept.
+#   - Everything else mirrors Task 7: empty list before the loop,
+#     append inside the if, return the list outside the loop.
+# WHY IT WORKS: parameters turn a one-off script into a reusable tool.
+# This is the first solo task where the function is genuinely generic.
+def filter_high_sales(sales, min_sale):
+    high_sale = []
+    
+    for sale in sales:
+        if sale >= min_sale:
+            high_sale.append(sale)
+            
+    return high_sale
+print(filter_high_sales([120, 45, 300, 80, 500], 100))
+
+# solo task 9
+# GOAL: walk a DICTIONARY (not a list) and return the NAMES of the items
+# whose price meets the limit.
+# MECHANICS:
+#   - 'items.items()' unpacks each entry into TWO variables:
+#     'name' (the key) and 'price' (the value). One loop pass = one pair.
+#   - The test runs on the VALUE (price), but the append stores the KEY
+#     (name). Mixing those up is the classic bug here — the caller wants
+#     "Laptop", not 1200.
+#   - An empty list before the loop, append inside the if, return outside.
+# WHY IT WORKS: iterating '.items()' gives you access to both halves of
+# every pair, so you can filter on one half and collect the other.
+# BOUNDARY CHECK: limit=300 and Monitor is exactly 300 -> included.
+# If the brief had said "over 300", this would need '>' not '>='.
+def get_expensive_items(items, limit):
+    expensive_item = []
+    for name, price in items.items():
+        if price >= limit:
+            expensive_item.append(name)
+    return expensive_item
+products = {"Laptop": 1200, "Mouse": 25, "Monitor": 300, "Keyboard": 45}
+print(get_expensive_items(products, 300))
+
+# solo task 10
+# GOAL: COUNT how many entries meet a threshold — a count, not a list,
+# and on a dictionary instead of a list.
+# MECHANICS:
+#   - This is Task 6's counting pattern crossed with Task 9's dictionary
+#     loop: the loop shape comes from Task 9, the accumulator comes from
+#     Tasks 5 and 6.
+#   - 'count = 0' before the loop; 'count += 1' only inside the if;
+#     'return count' outside the loop.
+#   - Nothing is stored except the running number, because the caller
+#     only asked "how many", not "which ones".
+# WHY IT WORKS: you need one bit of memory (the count) and one decision
+# per pair. That is all a count-with-condition ever requires.
+# CHECK: Apples 12 >= 5 yes, Bananas 3 no, Oranges 8 yes, Mangoes 0 no
+#        -> 2. Correct.
+def count_in_stock(inventory, min_qty):
+    count = 0
+    for item, quantity in inventory.items():
+        if quantity >= min_qty:
+            count += 1
+    return count
+in_stock = {"Apples": 12, "Bananas": 3, "Oranges": 8, "Mangoes": 0}
+print(count_in_stock(in_stock, 5))
+
+# =====================================================================
+# CONCEPT 8: *ARGS (ACCEPTING ANY NUMBER OF ARGUMENTS) ## — skim tier
+# =====================================================================
+
+#*args removes that limit. It collects every extra positional argument into a tuple:
+
+def total(*prices):
+    print(prices)          # tuple of whatever you passed
+    return sum(prices)
+
+print(total(10, 20, 30))       # (10, 20, 30) -> 60
+print(total(5))                # (5,) -> 5
+print(total())                 # () -> 0
+
+
+# =====================================================================
+# CONCEPT 9: **KWARGS — SAME SKIM TREATMENT
+# =====================================================================
+
+# **kwargs does for keyword arguments what *args does for positional ones. 
+# It collects every key=value you pass into a dictionary:
+
+def show_info(**details):
+    print(details)              # dict
+    for key, value in details.items():
+        print(key, "->", value)
+
+show_info(name="Ali", city="Dubai", role="Analyst")
+{'name': 'Ali', 'city': 'Dubai', 'role': 'Analyst'}
+# name -> Ali
+# city -> Dubai
+# role -> Analyst
+
+def build_record(**fields):
+    print(fields["name"])
+    print(len(fields))
+
+build_record(name="Rezi", age=22, city="Dubai")
