@@ -614,4 +614,36 @@ def total_payroll(salaries):
         total += updated
     return total
 
-print(total_payroll([2000, 4000, 2500]))        
+print(total_payroll([2000, 4000, 2500]))  
+
+# ============================================================
+# CONCEPT 11: LAMBDA FUNCTIONS
+# ============================================================
+# - A lambda is a small, anonymous (nameless) one-line function:
+#   lambda parameters: expression
+# - No 'def' or 'return' keyword: Python automatically evaluates and
+#   returns the single expression after the colon.
+# - Best for short, throwaway operations (like passing a 'key=' rule
+#   to sorted()) instead of writing a full def function.
+
+# Quick example: 5% tax calculator
+add_tax = lambda price: price * 1.05
+print(add_tax(5))
+
+# --- Task 1: Basic lambda (1 parameter) ---
+discount = lambda price: price * 0.90
+print(discount(200))
+
+# --- Task 2: Multiple parameters ---
+order_total = lambda price, qty: price * qty
+print(order_total(25, 4))
+
+# --- Task 3: Sorting with lambda (key= tells sorted() which value to compare) ---
+Given_sales = [("Ali", 400), ("Sara", 1200), ("Omar", 750)]
+sorted_sales = sorted(Given_sales, key=lambda item: item[1])
+print(sorted_sales)
+
+# --- Solo Task 4: Sorting 3-item tuples by salary (index 2) ---
+employees = [("Ali", "Data", 4000), ("Sara", "HR", 3200), ("Omar", "Data", 5500)]
+sorted_employees = sorted(employees, key=lambda item: item[2])
+print(sorted_employees)
