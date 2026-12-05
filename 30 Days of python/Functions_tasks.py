@@ -487,3 +487,131 @@ def build_record(**fields):
     print(len(fields))
 
 build_record(name="Rezi", age=22, city="Dubai")
+
+
+# ============================================================
+# CONCEPT 10: FUNCTIONS CALLING OTHER FUNCTIONS
+# ============================================================
+# - One function can call another function inside its body, letting
+#   you break a big job into small, single-purpose helper functions.
+# - The helper must return a value (not just print) so the caller can
+#   use that result in its own calculation or decision.
+# - Execution flows in and out: the outer function pauses at the call,
+#   the helper runs and returns, and the outer function resumes.
+# - Define both functions before calling the outer one; Python only
+#   looks up the helper name when the outer function actually runs.
+
+# --- Task 1: Chained checkout pipeline ---
+def apply_discount(price):
+    return price * 0.90
+
+def add_shipping(price):
+    return price + 15
+
+def checkout(price):
+    total = apply_discount(price)
+    final_total = add_shipping(total)
+    return final_total
+
+print(checkout(200))
+
+# --- Task 2: Cart subtotal + tax ---
+def sum_cart(prices):
+    total = 0
+    for price in prices:
+        total = total + price
+    return total
+
+def add_tax(amount, rate=0.05):
+    return amount + (amount * rate)
+
+def calculate_bill(prices):
+    subtotal = sum_cart(prices)
+    total = add_tax(subtotal)
+    return total
+
+print(calculate_bill([50, 100, 50]))
+
+# --- Task 3: Filter and count pipeline ---
+def filter_above(nums, limit):
+    result = []
+    for num in nums:
+        if num >= limit:
+            result.append(num)
+    return result
+
+def count_items(items):
+    count = 0
+    for item in items:
+        count += 1
+    return count
+
+def count_above(nums, limit):
+    filtered = filter_above(nums, limit)
+    result = count_items(filtered)
+    return result
+
+print(count_above([10, 60, 25, 80, 100], 50))
+
+# --- Task 4: Clean price strings and sum revenue ---
+def clean_price(text):
+    price = text.replace('$', "")
+    return float(price)
+
+def total_revenue(price_strings):
+    total = 0
+    for price in price_strings:
+        cleaned = clean_price(price)
+        total += cleaned
+    return total
+print(total_revenue(["$50", "$120", "$30"]))
+
+# --- Task 5: Grade and count passes ---
+def get_grade(score):
+    if score >= 50:
+        return 'Pass'
+    else:
+        return 'Fail'
+    
+def count_passes(scores):
+    count = 0
+    for score in scores:
+        grade = get_grade(score)
+        if grade == 'Pass':
+            count += 1
+    return count
+
+print(count_passes([40, 55, 80, 49, 90]))    
+
+# --- Solo Task 6: Count VIP customers ---
+def is_vip(spend):
+    if spend >= 500:
+        return True
+    else:
+        return False
+    
+def count_vips(spends):
+    count = 0
+    for spend in spends:
+        vip = is_vip(spend)
+        if vip :
+            count += 1
+    return count
+
+print(count_vips([200, 650, 100, 900, 500]))
+
+# --- Solo Task 7: Bonus payroll total ---
+def apply_bonus(salary):
+    if salary < 3000:
+        return salary + 500
+    else:
+        return salary
+
+def total_payroll(salaries):
+    total = 0
+    for salary in salaries:
+        updated = apply_bonus(salary)
+        total += updated
+    return total
+
+print(total_payroll([2000, 4000, 2500]))        
